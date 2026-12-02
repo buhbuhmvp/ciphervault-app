@@ -1,0 +1,3 @@
+/* ThemeKit role tokens: light, dark, and system via data-theme */
+:root{--bg:#f7f5ef;--panel:#ffffff;--inset:#efece3;--text:#1b1d1f;--muted:#6c6861;--accent:#1d5c46;--accent2:#a2542f;--border:#ddd7c8;--good:#1f6b3a;--bad:#8c2f1f;--warn:#8a5300}
+html[data-theme="dark"]{--bg:#101418;--panel:#171d24;--inset:#1e262f;--text:#e6edf3;--muted:#8b98a5;--accent:#4fa3a0;--accent2:#d08a5a;--border:#27313b;--good:#3fb950;--bad:#f85149;--warn:#d29922}

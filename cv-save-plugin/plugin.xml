@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0" id="cv-save-plugin" version="1.0.0">
+    <name>CipherVaultSave</name>
+    <description>Save vault/extracted files via the Android system "Save to" dialog (ACTION_CREATE_DOCUMENT).</description>
+    <js-module name="SaveVault" src="www/SaveVault.js"><clobbers target="SaveVault"/></js-module>
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="SaveVault">
+                <param name="android-package" value="com.cipher.vault.SaveVaultPlugin"/>
+            </feature>
+        </config-file>
+        <source-file src="src/android/SaveVaultPlugin.java" target-dir="src/com/cipher/vault"/>
+    </platform>
+</plugin>

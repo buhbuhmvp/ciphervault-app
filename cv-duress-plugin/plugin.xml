@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cv-duress-plugin" version="1.0.0">
+  <name>CVWipe</name>
+  <description>Duress wipe bridge: delete shared/SD storage contents and optionally factory-reset via device admin. Irreversible; used only by CipherVault's duress PIN.</description>
+  <license>MIT</license>
+
+  <js-module src="www/CVWipe.js" name="CVWipe">
+    <clones />
+  </js-module>
+
+  <platform name="android">
+    <!-- resource-file COPIES a file (config-file can only edit an existing one,
+         which is why the first attempt was silently ignored) -->
+    <!-- NOTE: resource-file targets are relative to app/src/main/ already.
+         "app/src/main/res/..." lands at .../app/src/main/app/src/main/res/... -->
+    <resource-file src="src/android/device_admin.xml"
+                   target="res/xml/device_admin.xml" />
+
+    <config-file target="AndroidManifest.xml" parent="/manifest">
+      <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+      <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    </config-file>
+
+    <config-file target="AndroidManifest.xml" parent="/manifest/application">
+      <receiver
+          android:name="app.ciphervault.duress.CVDeviceAdminReceiver"
+          android:permission="android.permission.BIND_DEVICE_ADMIN"
+          android:exported="true">
+        <meta-data android:name="android.app.device_admin"
+                   android:resource="@xml/device_admin" />
+        <intent-filter>
+          <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+        </intent-filter>
+      </receiver>
+    </config-file>
+
+    <source-file src="src/android/DuressWipePlugin.java" target-dir="src/app/ciphervault/duress" />
+    <source-file src="src/android/CVDeviceAdminReceiver.java" target-dir="src/app/ciphervault/duress" />
+  </platform>
+</plugin>

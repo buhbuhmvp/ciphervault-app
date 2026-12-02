@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- gc-theme -->
+<link rel="stylesheet" href="gc-theme.css">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e15">
+<meta name="description" content="CipherVault — AES-256-GCM encrypted vaults with per-vault anti-brute-force. No server, nothing leaves the device.">
+<title>CipherVault — encrypted vaults</title>
+<link rel="stylesheet" href="css/style.css">
+  <meta property="og:title" content="CipherVault — encrypted vaults">
+  <meta name="robots" content="index,follow">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "headline": "CipherVault — encrypted vaults", "description": "CipherVault — AES-256-GCM encrypted vaults with per-vault anti-brute-force. No server, nothing leaves the device.", "inLanguage": "en"}</script>
+</head>
+<body>
+<!-- TK:injected v2 -->
+
+<style id="tk-style">
+:root{--tkc-bg:#f7f5ef;--tkc-fg:#1b1d1f;--tkc-accent:#1d5c46}
+body.tk-dark{--tkc-bg:#101418;--tkc-fg:#e6edf3;--tkc-accent:#4fa3a0}
+#tkbar{
+  position:fixed;top:0;left:0;right:0;height:34px;z-index:2147483000;
+  display:flex;align-items:center;gap:10px;padding:0 12px;
+  background:var(--tkc-bg);color:var(--tkc-fg);
+  border-bottom:1px solid color-mix(in srgb,var(--tkc-fg) 18%,transparent);
+  font:12.5px/1 system-ui,Segoe UI,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.18)
+}
+#tkbar .tkname{font-weight:700;letter-spacing:.02em;color:var(--tkc-accent)}
+#tkbar .tkspacer{flex:1}
+#tkbar button,#tkbar a.tklink{
+  background:transparent;border:1px solid color-mix(in srgb,var(--tkc-fg) 26%,transparent);
+  color:var(--tkc-fg);border-radius:6px;padding:5px 9px;font:inherit;cursor:pointer;
+  text-decoration:none
+}
+#tkbar button.on{background:var(--tkc-accent);border-color:transparent;color:#fff}
+#tkfab{
+  position:fixed;right:16px;bottom:16px;z-index:2147482999;
+  background:var(--tkc-accent);color:#fff;border:0;border-radius:999px;
+  padding:10px 14px;font:600 12.5px system-ui,Segoe UI,sans-serif;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);text-decoration:none
+}
+body{padding-top:34px !important}
+@media print{#tkbar,#tkfab{display:none!important}body{padding-top:0!important}}
+</style>
+<div id="tkbar"><span class="tkname">CipherVault</span><span class="tkspacer"></span><button data-mode="light">Light</button><button data-mode="dark">Dark</button><button data-mode="system">System</button><a class="tklink" href="dashboard.html" target="_top">Dashboard</a></div>
+<script id="tk-script">
+(function(){
+  var THEME_KEY='tk.theme';
+  function apply(mode){
+    var root=document.documentElement, body=document.body;
+    body.classList.toggle('tk-dark', mode==='dark');
+    if(mode==='system'){
+      var dark=window.matchMedia('(prefers-color-scheme: dark)');
+      body.classList.toggle('tk-dark', dark.matches);
+      if(!window.__tkSysBound){
+        window.__tkSysBound=true;
+        var on=function(e){ if(localStorage.getItem(THEME_KEY)==='system')
+          document.body.classList.toggle('tk-dark', e.matches); };
+        if(dark.addEventListener) dark.addEventListener('change',on);
+      }
+    }
+    localStorage.setItem(THEME_KEY, mode);
+    var btns=document.querySelectorAll('#tkbar [data-mode]');
+    for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i].dataset.mode===mode);
+  }
+  window.tkApply=apply;
+  document.addEventListener('DOMContentLoaded', function(){
+    var saved=localStorage.getItem(THEME_KEY)||'system';
+    apply(saved);
+    var btns=document.querySelectorAll('#tkbar [data-mode]');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click', function(){ apply(this.dataset.mode); });
+    }
+  });
+})();
+</script>
+<a id="tkfab" href="dashboard.html" target="_top">Dashboard</a>
+
+  <header class="appbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="11" rx="2.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.6" r="1.5" fill="currentColor" stroke="none"/><path d="M12 17v2.2"/></svg>
+      <div>
+        <b>CipherVault</b>
+        <span>AES-256-GCM &middot; PBKDF2 150k</span>
+      </div>
+    </div>
+    <div class="badge">No server &middot; nothing leaves this device</div>
+  </header>
+
+  <div id="app"></div>
+  <div id="toast"></div>
+
+  <script src="cordova.js"></script>
+  <script src="js/vaultcore.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

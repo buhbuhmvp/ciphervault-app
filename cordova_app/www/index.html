@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e15">
+<meta name="description" content="CipherVault — AES-256-GCM encrypted vaults with per-vault anti-brute-force. No server, nothing leaves the device.">
+<title>CipherVault — encrypted vaults</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="11" rx="2.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.6" r="1.5" fill="currentColor" stroke="none"/><path d="M12 17v2.2"/></svg>
+      <div>
+        <b>CipherVault</b>
+        <span>AES-256-GCM &middot; PBKDF2 150k</span>
+      </div>
+    </div>
+    <div class="badge">No server &middot; nothing leaves this device</div>
+  </header>
+
+  <div id="app"></div>
+  <div id="toast"></div>
+
+  <script src="cordova.js"></script>
+  <script src="js/vaultcore.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

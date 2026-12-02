@@ -1,0 +1,13 @@
+{
+  "name": "ciphervault",
+  "productName": "CipherVault",
+  "version": "1.0.0",
+  "description": "Encrypted vaults (AES-256-GCM + PBKDF2-SHA256): lock files & folders, PIN/password/Windows Hello unlock, auto-destruct after N failed attempts.",
+  "main": "main.js",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "electron": "44.1.1",
+    "electron-packager": "^17.1.2"
+  }
+}

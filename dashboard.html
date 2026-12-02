@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- gc-theme -->
+<link rel="stylesheet" href="gc-theme.css">
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CipherVault · dashboard</title>
+<style>
+:root{--bg:#f7f5ef;--panel:#fff;--text:#1b1d1f;--muted:#6c6861;--accent:#1d5c46;--border:#ddd7c8}
+html[data-theme="dark"]{--bg:#101418;--panel:#171d24;--text:#e6edf3;--muted:#8b98a5;--accent:#4fa3a0;--border:#27313b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,Segoe UI,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--border)}
+h1{font-size:20px;margin:0;letter-spacing:-.01em}
+.spacer{flex:1}
+button{background:transparent;border:1px solid var(--border);color:var(--text);
+  border-radius:7px;padding:6px 11px;font:inherit;cursor:pointer}
+button.on{background:var(--accent);color:#fff;border-color:transparent}
+main{max-width:860px;margin:0 auto;padding:26px 24px 60px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);font-size:14px}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.stat{display:inline-block;margin-right:22px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+</style>
+  <meta name="description" content="CipherVault · dashboard 2 entries offline hosted here 3 themes Entry Kind Note index.html html open in browser electron/main.js node run from the project…">
+  <meta property="og:description" content="CipherVault · dashboard 2 entries offline hosted here 3 themes Entry Kind Note index.html html open in browser electron/main.js node run from the project…">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="CipherVault · dashboard">
+  <meta name="robots" content="index,follow">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "headline": "CipherVault · dashboard", "description": "CipherVault · dashboard 2 entries offline hosted here 3 themes Entry Kind Note index.html html open in browser electron/main.js node run from the project…", "inLanguage": "en"}</script>
+</head>
+<body>
+<header>
+  <h1>CipherVault</h1>
+  <span class="spacer"></span>
+  <button data-mode="light">Light</button>
+  <button data-mode="dark">Dark</button>
+  <button data-mode="system">System</button>
+</header>
+<main>
+  <p><span class="stat"><b>2</b><span>entries</span></span>
+     <span class="stat"><b>offline</b><span>hosted here</span></span>
+     <span class="stat"><b>3</b><span>themes</span></span></p>
+  <table><tr><th>Entry</th><th>Kind</th><th>Note</th></tr>
+<tr><td><a href="index.html" target="_blank" rel="noopener">index.html</a></td><td class="muted">html</td><td class="muted">open in browser</td></tr>
+<tr><td><a href="electron/main.js" target="_blank" rel="noopener">electron/main.js</a></td><td class="muted">node</td><td class="muted">run from the project folder</td></tr>
+  </table>
+</main>
+<script>
+(function(){
+  var K='tk.theme';
+  function apply(m){
+    var dark = m==='dark' || (m==='system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark?'dark':'light';
+    localStorage.setItem(K,m);
+    document.querySelectorAll('[data-mode]').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m);});
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    apply(localStorage.getItem(K)||'system');
+    document.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){apply(this.dataset.mode);};});
+  });
+})();
+</script>
+</body></html>

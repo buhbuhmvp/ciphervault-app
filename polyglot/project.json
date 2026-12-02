@@ -1,0 +1,32 @@
+{
+ "name": "CipherVault",
+ "version": "1.0.0",
+ "languages": [
+  "python",
+  "cpp",
+  "ruby",
+  "rails",
+  "rust",
+  "java",
+  "csharp"
+ ],
+ "palette": "copper-spice",
+ "tokens": {
+  "bg": "#14100c",
+  "surface": "#1d1712",
+  "raised": "#262019",
+  "raised2": "#2f2721",
+  "line": "#3a3029",
+  "text": "#f2e8da",
+  "muted": "#a89383",
+  "dim": "#7a6959",
+  "accent": "#c87f3f",
+  "accent2": "#e8a33d",
+  "warn": "#e2803a",
+  "bad": "#cf4a4a"
+ },
+ "contract": {
+  "manifestPath": "../project.json",
+  "note": "every host reads this file; it is the single source of truth"
+ }
+}

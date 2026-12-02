@@ -1,0 +1,19 @@
+{
+  "name": "cv-duress-plugin",
+  "version": "1.0.0",
+  "description": "Duress wipe bridge for CipherVault: delete shared/SD storage contents and optionally factory-reset via device admin.",
+  "cordova": {
+    "id": "cv-duress-plugin",
+    "platforms": [
+      "android"
+    ]
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "wipe",
+    "duress"
+  ],
+  "author": "CipherVault",
+  "license": "MIT"
+}

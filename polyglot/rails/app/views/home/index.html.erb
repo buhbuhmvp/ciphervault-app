@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= @manifest['name'] %> — <%= @manifest['version'] %></title>
+  <style>
+    :root {
+      --bg: #14100c;
+      --surface: #1d1712;
+      --raised: #262019;
+      --raised2: #2f2721;
+      --line: #3a3029;
+      --text: #f2e8da;
+      --muted: #a89383;
+      --dim: #7a6959;
+      --accent: #c87f3f;
+      --accent2: #e8a33d;
+      --warn: #e2803a;
+      --bad: #cf4a4a;
+    }
+    body { background: var(--bg); color: var(--text);
+            font-family: "Segoe UI", system-ui, sans-serif; margin: 0;
+            padding: 40px; }
+    h1 { color: var(--accent2); font-weight: 600; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--line);
+             border-radius: 10px; padding: 18px; max-width: 640px; }
+    .err { color: var(--bad); }
+    code { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <h1><%= @manifest['name'] %></h1>
+  <div class="sub">version <%= @manifest['version'] %> · Rails host · Copper Spice</div>
+  <div class="card">
+    <% if @error %>
+      <p class="err">manifest unreadable: <%= @error %></p>
+    <% else %>
+      <p>Generated shell. Replace this page with the real UI for this project.</p>
+      <p class="sub">Hosts declared: <code><%= Array(@manifest['languages']).join(', ') %></code></p>
+    <% end %>
+  </div>
+</body>
+</html>

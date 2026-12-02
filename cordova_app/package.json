@@ -1,0 +1,16 @@
+{
+  "devDependencies": {
+    "cordova-android": "^15.1.0",
+    "cv-duress-plugin": "file:../cv-duress-plugin",
+    "cv-save-plugin": "file:../cv-save-plugin"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {
+      "cv-save-plugin": {},
+      "cv-duress-plugin": {}
+    }
+  }
+}

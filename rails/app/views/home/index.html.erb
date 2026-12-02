@@ -1,0 +1,67 @@
+<section>
+  <h2>Backend</h2>
+  <p class="mono"><%= @backend %></p>
+  <% unless VaultAdapter.real? %>
+    <p class="warn">The Ruby CipherVault library was not found, so this app is running on its
+      <strong>labelled stub</strong> backend. Nothing here is encrypted. Do not store real secrets.</p>
+  <% end %>
+  <p class="note">Unlock window: <%= @ttl %>s, in memory only. Passwords are never shown on this page and
+    never returned by the entries list.</p>
+</section>
+
+<section>
+  <h2>Vaults</h2>
+  <% if @vaults.empty? %>
+    <p class="dim">No vaults yet. Create one with <code>curl -X POST http://127.0.0.1:8491/vaults</code>
+      (master password in the body) or <code>bin/rails cvault:create</code>.</p>
+  <% else %>
+    <table>
+      <tr><th>Vault</th><th>Entries</th><th>State</th><th></th></tr>
+      <% @vaults.each do |v| %>
+        <tr>
+          <td class="mono"><%= v.name %></td>
+          <td><%= v.vault_entries.size %></td>
+          <td><%= vault_locked?(v) ? "locked" : "unlocked (#{vault_ttl_seconds(v)}s left)" %></td>
+          <td>
+            <% if vault_locked?(v) %>
+              <%= form_with url: unlock_vault_path(v), method: :post, local: true do |f| %>
+                <%= f.password_field :master_password, placeholder: "master password", autocomplete: "off" %>
+                <%= f.submit "Unlock" %>
+              <% end %>
+            <% else %>
+              <%= form_with url: lock_vault_path(v), method: :delete, local: true do |f| %>
+                <%= f.submit "Lock now" %>
+              <% end %>
+            <% end %>
+          </td>
+        </tr>
+        <% v.vault_entries.order(:name).each do |e| %>
+          <tr>
+            <td class="dim" style="padding-left:2em">&#8627; <span class="mono"><%= e.name %></span></td>
+            <td><%= e.username.presence || %q{<no username>} %></td>
+            <td colspan="2" class="dim">password not shown &mdash; reveal requires an unlocked session</td>
+          </tr>
+        <% end %>
+      <% end %>
+    </table>
+  <% end %>
+</section>
+
+<section>
+  <h2>Recent audit</h2>
+  <% if @audit_tail.empty? %>
+    <p class="dim">No audit rows yet.</p>
+  <% else %>
+    <table>
+      <tr><th>When (UTC)</th><th>Action</th><th>Detail</th></tr>
+      <% @audit_tail.each do |a| %>
+        <tr>
+          <td class="mono"><%= a.created_at.utc.strftime("%Y-%m-%d %H:%M:%S") %></td>
+          <td class="mono"><%= a.action %></td>
+          <td class="dim"><%= a.detail %></td>
+        </tr>
+      <% end %>
+    </table>
+    <p class="note">Audit rows are append-only: there is no route in this app that edits or deletes one.</p>
+  <% end %>
+</section>

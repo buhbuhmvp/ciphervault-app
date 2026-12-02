@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.cipher.vault" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>CipherVault</name>
+    <description>AES-256-GCM encrypted vaults: PIN/password unlock, auto-destruct after N failed attempts. Android works on single files (system file picker); folders + Windows Hello are desktop features.</description>
+    <content src="index.html" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="BackgroundColor" value="#10131c" />
+    <preference name="android-minSdkVersion" value="24" />
+    <icon src="icons/icon-512.png" />
+    <platform name="android">
+        <icon src="icons/icon-512.png" density="xxxhdpi" />
+    </platform>
+    <platform name="ios">
+        <icon src="icons/icon-512.png" />
+    </platform>
+</widget>

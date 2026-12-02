@@ -1,0 +1,16 @@
+<section>
+  <h2>Audit log</h2>
+  <p class="note">Append-only. No secrets are ever written here.</p>
+  <table>
+    <tr><th>When (UTC)</th><th>Vault</th><th>Action</th><th>Detail</th></tr>
+    <% @logs.each do |a| %>
+      <tr>
+        <td class="mono"><%= a.created_at.utc.iso8601 %></td>
+        <td><%= a.vault_id %></td>
+        <td class="mono"><%= a.action %></td>
+        <td class="dim"><%= a.detail %></td>
+      </tr>
+    <% end %>
+  </table>
+  <p class="note">No route exists in this app to edit or delete an audit row (SPEC §1: no log scrubbing).</p>
+</section>

@@ -1,0 +1,10 @@
+{
+  "name": "cv-save-plugin",
+  "version": "1.0.0",
+  "description": "Save CipherVault vault/extracted files via Android ACTION_CREATE_DOCUMENT",
+  "cordova": {
+    "id": "cv-save-plugin",
+    "platforms": ["android"]
+  },
+  "engines": { "cordova": ">=10.0.0" }
+}
